@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>mypocket: Personal Money Tracker</title>
+  <title>MyPocket: Personal Money Tracker</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://unpkg.com/lucide@latest"></script>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -38,38 +38,20 @@
     }
   </style>
 </head>
-<body class="min-h-screen flex flex-col pb-24 md:pb-10">
+<body class="min-h-screen flex flex-col pb-24">
 
-  <!-- HEADER -->
   <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/70">
-    <div class="max-w-3xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
-      <div class="flex items-center gap-3">
+    <div class="max-w-md mx-auto px-4 h-16 flex items-center justify-between">
+      <div class="flex items-center gap-2.5">
         <div class="w-10 h-10 rounded-2xl bg-indigo-600 text-white flex items-center justify-center shadow-sm">
           <i data-lucide="wallet" class="w-5 h-5"></i>
         </div>
         <div>
-          <h1 class="font-extrabold text-lg tracking-tight text-slate-900 leading-none">mypocket</h1>
-          <p class="text-xs text-slate-400 font-medium mt-1">Personal Money Tracker</p>
+          <h1 class="font-extrabold text-base tracking-tight text-slate-900 leading-none">MyPocket</h1>
+          <p class="text-[11px] text-slate-400 font-medium mt-1">Personal Money Tracker</p>
         </div>
       </div>
 
-      <!-- Desktop Nav -->
-      <nav class="hidden md:flex items-center gap-1 bg-slate-100 p-1 rounded-xl">
-        <button onclick="switchPage('pocket')" data-nav="pocket" class="nav-btn px-3.5 py-1.5 rounded-lg text-xs font-bold transition flex items-center gap-1.5">
-          <i data-lucide="credit-card" class="w-3.5 h-3.5"></i> Pocket
-        </button>
-        <button onclick="switchPage('saving')" data-nav="saving" class="nav-btn px-3.5 py-1.5 rounded-lg text-xs font-bold transition flex items-center gap-1.5">
-          <i data-lucide="mail" class="w-3.5 h-3.5"></i> Saving
-        </button>
-        <button onclick="switchPage('aktivitas')" data-nav="aktivitas" class="nav-btn px-3.5 py-1.5 rounded-lg text-xs font-bold transition flex items-center gap-1.5">
-          <i data-lucide="bar-chart-2" class="w-3.5 h-3.5"></i> Aktivitas
-        </button>
-        <button onclick="switchPage('anggaran')" data-nav="anggaran" class="nav-btn px-3.5 py-1.5 rounded-lg text-xs font-bold transition flex items-center gap-1.5">
-          <i data-lucide="target" class="w-3.5 h-3.5"></i> Anggaran
-        </button>
-      </nav>
-
-      <!-- Reset / Backup Button -->
       <button onclick="openModal('modal-reset')" class="px-3.5 py-2 rounded-full bg-slate-100 hover:bg-slate-200/80 text-slate-700 text-xs font-bold flex items-center gap-1.5 transition">
         <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
         <span>Reset Data</span>
@@ -77,14 +59,12 @@
     </div>
   </header>
 
-  <!-- MAIN CONTENT -->
-  <main class="flex-1 max-w-3xl w-full mx-auto px-4 sm:px-6 pt-6">
+  <main class="flex-1 max-w-md w-full mx-auto px-4 pt-5">
 
-    <!-- ==================== TAB 1: POCKET ==================== -->
-    <section id="page-pocket" class="page-section page-animate space-y-6">
+    <section id="page-pocket" class="page-section page-animate space-y-5">
       <div class="flex items-end justify-between">
         <div>
-          <span class="text-xs font-extrabold uppercase tracking-wider text-amber-600">DOMPET & SALDO</span>
+          <span class="text-[11px] font-extrabold uppercase tracking-wider text-amber-600">DOMPET & SALDO</span>
           <h2 class="text-3xl font-extrabold text-slate-900 mt-0.5">Pocket</h2>
         </div>
         <div class="text-right">
@@ -93,10 +73,9 @@
         </div>
       </div>
 
-      <!-- Cascading Downward Card Stack -->
-      <div class="bg-white rounded-3xl p-5 border border-slate-200/70 shadow-xs">
+      <div class="bg-white rounded-3xl p-4 border border-slate-200/70 shadow-xs">
         <div class="flex items-center justify-between mb-3">
-          <span class="text-xs font-bold text-slate-400 uppercase tracking-wider">Pilih Kartu (Klik untuk majukan)</span>
+          <span class="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Pilih Kartu (Klik untuk majukan)</span>
           <div class="flex items-center gap-1.5">
             <button onclick="openEditActivePocketModal()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center transition" title="Edit Kartu Aktif">
               <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
@@ -108,11 +87,9 @@
         </div>
 
         <div id="pocket-stack-wrapper" class="relative w-full select-none transition-all duration-300">
-          <!-- Rendered by JS -->
         </div>
 
-        <!-- Quick Action Buttons -->
-        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 mt-5">
+        <div class="grid grid-cols-2 gap-2.5 mt-4">
           <button onclick="openTopupModal()" class="py-2.5 px-3 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs flex items-center justify-center gap-1.5 transition">
             <i data-lucide="plus-circle" class="w-4 h-4"></i> Isi Saldo
           </button>
@@ -128,40 +105,35 @@
         </div>
       </div>
 
-      <!-- Recent Transactions for Active Pocket -->
-      <div class="bg-white rounded-3xl p-5 border border-slate-200/70 shadow-xs space-y-3">
+      <div class="bg-white rounded-3xl p-4 border border-slate-200/70 shadow-xs space-y-3">
         <div class="flex items-center justify-between">
-          <h3 class="font-extrabold text-base text-slate-900">Mutasi <span id="active-pocket-title" class="text-indigo-600">BNI</span></h3>
+          <h3 class="font-extrabold text-sm text-slate-900">Mutasi <span id="active-pocket-title" class="text-indigo-600">BNI</span></h3>
           <button onclick="switchPage('aktivitas')" class="text-xs font-bold text-indigo-600 hover:underline">Lihat Semua</button>
         </div>
-        <div id="pocket-recent-tx" class="space-y-2.5">
-          <!-- Rendered by JS -->
+        <div id="pocket-recent-tx" class="space-y-2">
         </div>
       </div>
     </section>
 
-    <!-- ==================== TAB 2: SAVING ==================== -->
-    <section id="page-saving" class="page-section hidden page-animate space-y-6">
+    <section id="page-saving" class="page-section hidden page-animate space-y-5">
       <div class="flex items-end justify-between">
         <div>
-          <span class="text-xs font-extrabold uppercase tracking-wider text-amber-600">AMPLOP TARGET</span>
+          <span class="text-[11px] font-extrabold uppercase tracking-wider text-amber-600">AMPLOP TARGET</span>
           <h2 class="text-3xl font-extrabold text-slate-900 mt-0.5">Saving</h2>
         </div>
-        <button onclick="openNewEnvelopeModal()" class="px-4 py-2.5 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold flex items-center gap-1.5 shadow-xs transition">
+        <button onclick="openNewEnvelopeModal()" class="px-3.5 py-2.5 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold flex items-center gap-1.5 shadow-xs transition">
           <i data-lucide="plus" class="w-4 h-4"></i> Tambah Amplop
         </button>
       </div>
 
-      <div id="envelopes-container" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        <!-- Rendered by JS -->
+      <div id="envelopes-container" class="grid grid-cols-1 gap-4">
       </div>
     </section>
 
-    <!-- ==================== TAB 3: AKTIVITAS ==================== -->
-    <section id="page-aktivitas" class="page-section hidden page-animate space-y-5">
+    <section id="page-aktivitas" class="page-section hidden page-animate space-y-4">
       <div class="flex items-end justify-between">
         <div>
-          <span class="text-xs font-extrabold uppercase tracking-wider text-amber-600">RINGKASAN</span>
+          <span class="text-[11px] font-extrabold uppercase tracking-wider text-amber-600">RINGKASAN</span>
           <h2 class="text-3xl font-extrabold text-slate-900 mt-0.5">Aktivitas</h2>
         </div>
         <div class="flex gap-1.5">
@@ -174,52 +146,46 @@
         </div>
       </div>
 
-      <!-- Summary Masuk vs Keluar Card -->
-      <div class="bg-white rounded-3xl p-5 border border-slate-200/70 shadow-xs flex items-center justify-between">
+      <div class="bg-white rounded-3xl p-4 border border-slate-200/70 shadow-xs flex items-center justify-between">
         <div>
           <p class="text-xs font-semibold text-slate-400">Masuk</p>
-          <p id="aktivitas-total-masuk" class="text-xl font-extrabold text-emerald-600 mt-0.5">Rp 0</p>
+          <p id="aktivitas-total-masuk" class="text-lg font-extrabold text-emerald-600 mt-0.5">Rp 0</p>
         </div>
         <div class="text-right">
           <p class="text-xs font-semibold text-slate-400">Keluar</p>
-          <p id="aktivitas-total-keluar" class="text-xl font-extrabold text-rose-600 mt-0.5">Rp 0</p>
+          <p id="aktivitas-total-keluar" class="text-lg font-extrabold text-rose-600 mt-0.5">Rp 0</p>
         </div>
       </div>
 
-      <!-- Pengeluaran 7 Hari Card -->
-      <div class="bg-white rounded-3xl p-5 border border-slate-200/70 shadow-xs space-y-4">
+      <div class="bg-white rounded-3xl p-4 border border-slate-200/70 shadow-xs space-y-3">
         <div class="flex items-center justify-between">
-          <h3 class="font-extrabold text-base text-slate-900">Pengeluaran 7 hari</h3>
+          <h3 class="font-extrabold text-sm text-slate-900">Pengeluaran 7 hari</h3>
           <span id="aktivitas-7d-total" class="text-xs font-bold text-slate-400">Total: Rp 0</span>
         </div>
-        <div id="aktivitas-7d-bars" class="grid grid-cols-7 gap-2 items-end h-32 pt-4">
-          <!-- Rendered by JS -->
+        <div id="aktivitas-7d-bars" class="grid grid-cols-7 gap-1.5 items-end h-28 pt-3">
         </div>
       </div>
 
-      <!-- Semua Riwayat Card -->
-      <div class="bg-white rounded-3xl p-5 border border-slate-200/70 shadow-xs space-y-4">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
-          <h3 class="font-extrabold text-base text-slate-900">Semua riwayat</h3>
-          <div class="flex gap-1 bg-slate-100 p-1 rounded-xl self-start">
-            <button onclick="setHistoryFilter('all')" data-hfilter="all" class="hfilter-btn px-2.5 py-1 rounded-lg text-[11px] font-bold transition">Semua</button>
-            <button onclick="setHistoryFilter('income')" data-hfilter="income" class="hfilter-btn px-2.5 py-1 rounded-lg text-[11px] font-bold transition">Masuk</button>
-            <button onclick="setHistoryFilter('expense')" data-hfilter="expense" class="hfilter-btn px-2.5 py-1 rounded-lg text-[11px] font-bold transition">Keluar</button>
-            <button onclick="setHistoryFilter('transfer_saving')" data-hfilter="transfer_saving" class="hfilter-btn px-2.5 py-1 rounded-lg text-[11px] font-bold transition">Saving</button>
+      <div class="bg-white rounded-3xl p-4 border border-slate-200/70 shadow-xs space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <h3 class="font-extrabold text-sm text-slate-900 shrink-0">Semua riwayat</h3>
+          <div class="flex gap-1 bg-slate-100 p-1 rounded-xl overflow-x-auto">
+            <button onclick="setHistoryFilter('all')" data-hfilter="all" class="hfilter-btn px-2 py-1 rounded-lg text-[10px] font-bold transition">Semua</button>
+            <button onclick="setHistoryFilter('income')" data-hfilter="income" class="hfilter-btn px-2 py-1 rounded-lg text-[10px] font-bold transition">Masuk</button>
+            <button onclick="setHistoryFilter('expense')" data-hfilter="expense" class="hfilter-btn px-2 py-1 rounded-lg text-[10px] font-bold transition">Keluar</button>
+            <button onclick="setHistoryFilter('transfer_saving')" data-hfilter="transfer_saving" class="hfilter-btn px-2 py-1 rounded-lg text-[10px] font-bold transition">Saving</button>
           </div>
         </div>
 
-        <div id="aktivitas-history-list" class="space-y-2.5">
-          <!-- Rendered by JS -->
+        <div id="aktivitas-history-list" class="space-y-2">
         </div>
       </div>
     </section>
 
-    <!-- ==================== TAB 4: ANGGARAN ==================== -->
-    <section id="page-anggaran" class="page-section hidden page-animate space-y-5">
+    <section id="page-anggaran" class="page-section hidden page-animate space-y-4">
       <div class="flex items-end justify-between">
         <div>
-          <span class="text-xs font-extrabold uppercase tracking-wider text-amber-600">BATAS BELANJA</span>
+          <span class="text-[11px] font-extrabold uppercase tracking-wider text-amber-600">BATAS BELANJA</span>
           <h2 class="text-3xl font-extrabold text-slate-900 mt-0.5">Anggaran</h2>
         </div>
         <button onclick="openCategoryModal()" class="px-3.5 py-2 rounded-2xl bg-slate-900 hover:bg-indigo-600 text-white text-xs font-bold flex items-center gap-1.5 transition">
@@ -227,51 +193,46 @@
         </button>
       </div>
 
-      <!-- Hero Safe-to-Spend Blue Card -->
-      <div class="rounded-3xl p-6 text-white bg-gradient-to-br from-indigo-600 via-blue-600 to-indigo-700 shadow-md shadow-indigo-200/60 space-y-1.5">
+      <div class="rounded-3xl p-5 text-white bg-gradient-to-br from-indigo-600 via-blue-600 to-indigo-700 shadow-md shadow-indigo-200/60 space-y-1">
         <p class="text-xs font-semibold text-indigo-100">Aman dipakai per hari</p>
-        <p id="anggaran-safe-daily" class="text-3xl sm:text-4xl font-extrabold tracking-tight">Rp 0</p>
+        <p id="anggaran-safe-daily" class="text-3xl font-extrabold tracking-tight">Rp 0</p>
         <p id="anggaran-safe-sub" class="text-xs text-indigo-100/90 font-medium pt-0.5">Sisa Rp 0 untuk 0 hari</p>
       </div>
 
-      <!-- Category Budget Cards -->
-      <div id="anggaran-categories-list" class="space-y-3.5">
-        <!-- Rendered by JS -->
+      <div id="anggaran-categories-list" class="space-y-3">
       </div>
     </section>
 
   </main>
 
-  <!-- MOBILE BOTTOM NAVBAR -->
-  <nav class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white border-t border-slate-200/90 px-2 py-2 flex justify-around">
-    <button onclick="switchPage('pocket')" data-nav="pocket" class="nav-btn flex flex-col items-center gap-1 py-1 px-3 rounded-xl text-[11px] font-bold transition">
-      <i data-lucide="credit-card" class="w-5 h-5"></i>
-      <span>Pocket</span>
-    </button>
-    <button onclick="switchPage('saving')" data-nav="saving" class="nav-btn flex flex-col items-center gap-1 py-1 px-3 rounded-xl text-[11px] font-bold transition">
-      <i data-lucide="mail" class="w-5 h-5"></i>
-      <span>Saving</span>
-    </button>
-    <button onclick="switchPage('aktivitas')" data-nav="aktivitas" class="nav-btn flex flex-col items-center gap-1 py-1 px-3 rounded-xl text-[11px] font-bold transition">
-      <i data-lucide="bar-chart-2" class="w-5 h-5"></i>
-      <span>Aktivitas</span>
-    </button>
-    <button onclick="switchPage('anggaran')" data-nav="anggaran" class="nav-btn flex flex-col items-center gap-1 py-1 px-3 rounded-xl text-[11px] font-bold transition">
-      <i data-lucide="target" class="w-5 h-5"></i>
-      <span>Anggaran</span>
-    </button>
+  <nav class="fixed bottom-0 inset-x-0 z-40 bg-white border-t border-slate-200/90 px-2 py-2">
+    <div class="max-w-md mx-auto flex justify-around">
+      <button onclick="switchPage('pocket')" data-nav="pocket" class="nav-btn flex flex-col items-center gap-1 py-1 px-3 rounded-xl text-[11px] font-bold transition">
+        <i data-lucide="credit-card" class="w-5 h-5"></i>
+        <span>Pocket</span>
+      </button>
+      <button onclick="switchPage('saving')" data-nav="saving" class="nav-btn flex flex-col items-center gap-1 py-1 px-3 rounded-xl text-[11px] font-bold transition">
+        <i data-lucide="mail" class="w-5 h-5"></i>
+        <span>Saving</span>
+      </button>
+      <button onclick="switchPage('aktivitas')" data-nav="aktivitas" class="nav-btn flex flex-col items-center gap-1 py-1 px-3 rounded-xl text-[11px] font-bold transition">
+        <i data-lucide="bar-chart-2" class="w-5 h-5"></i>
+        <span>Aktivitas</span>
+      </button>
+      <button onclick="switchPage('anggaran')" data-nav="anggaran" class="nav-btn flex flex-col items-center gap-1 py-1 px-3 rounded-xl text-[11px] font-bold transition">
+        <i data-lucide="target" class="w-5 h-5"></i>
+        <span>Anggaran</span>
+      </button>
+    </div>
   </nav>
 
-  <!-- ==================== MODALS ==================== -->
-
-  <!-- Modal: Add/Edit Pocket -->
   <div id="modal-pocket" class="modal-backdrop hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
-    <div class="bg-white rounded-3xl max-w-md w-full p-6 space-y-4 shadow-xl">
+    <div class="bg-white rounded-3xl max-w-sm w-full p-5 space-y-4 shadow-xl">
       <div class="flex items-center justify-between">
-        <h3 id="pocket-modal-title" class="font-extrabold text-lg text-slate-900">Tambah Pocket</h3>
+        <h3 id="pocket-modal-title" class="font-extrabold text-base text-slate-900">Tambah Pocket</h3>
         <button onclick="closeAllModals()" class="text-slate-400 hover:text-slate-700"><i data-lucide="x" class="w-5 h-5"></i></button>
       </div>
-      <form onsubmit="handleSavePocket(event)" class="space-y-3.5">
+      <form onsubmit="handleSavePocket(event)" class="space-y-3">
         <input type="hidden" id="edit-pocket-id">
         <div>
           <label class="block text-xs font-bold text-slate-600 mb-1">Nama Dompet / Bank</label>
@@ -292,21 +253,20 @@
           </select>
         </div>
         <div class="flex gap-2 pt-1">
-          <button type="button" id="btn-delete-pocket" onclick="handleDeletePocket()" class="hidden px-4 py-3 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 font-bold text-xs">Hapus</button>
-          <button type="submit" class="flex-1 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm">Simpan Pocket</button>
+          <button type="button" id="btn-delete-pocket" onclick="handleDeletePocket()" class="hidden px-4 py-2.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 font-bold text-xs">Hapus</button>
+          <button type="submit" class="flex-1 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm">Simpan Pocket</button>
         </div>
       </form>
     </div>
   </div>
 
-  <!-- Modal: Topup Pocket -->
   <div id="modal-topup" class="modal-backdrop hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
-    <div class="bg-white rounded-3xl max-w-md w-full p-6 space-y-4 shadow-xl">
+    <div class="bg-white rounded-3xl max-w-sm w-full p-5 space-y-4 shadow-xl">
       <div class="flex items-center justify-between">
-        <h3 class="font-extrabold text-lg text-slate-900">Isi Saldo Pocket</h3>
+        <h3 class="font-extrabold text-base text-slate-900">Isi Saldo Pocket</h3>
         <button onclick="closeAllModals()" class="text-slate-400 hover:text-slate-700"><i data-lucide="x" class="w-5 h-5"></i></button>
       </div>
-      <form onsubmit="handleTopup(event)" class="space-y-3.5">
+      <form onsubmit="handleTopup(event)" class="space-y-3">
         <div>
           <label class="block text-xs font-bold text-slate-600 mb-1">Pilih Pocket</label>
           <select id="inp-topup-pocket" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm"></select>
@@ -319,20 +279,19 @@
           <label class="block text-xs font-bold text-slate-600 mb-1">Keterangan</label>
           <input id="inp-topup-note" required type="text" value="Isi Saldo" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm">
         </div>
-        <button type="submit" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm">Konfirmasi</button>
+        <button type="submit" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm">Konfirmasi</button>
       </form>
     </div>
   </div>
 
-  <!-- Modal: Transfer Antar Pocket -->
   <div id="modal-transfer" class="modal-backdrop hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
-    <div class="bg-white rounded-3xl max-w-md w-full p-6 space-y-4 shadow-xl">
+    <div class="bg-white rounded-3xl max-w-sm w-full p-5 space-y-4 shadow-xl">
       <div class="flex items-center justify-between">
-        <h3 class="font-extrabold text-lg text-slate-900">Transfer Antar Pocket</h3>
+        <h3 class="font-extrabold text-base text-slate-900">Transfer Antar Pocket</h3>
         <button onclick="closeAllModals()" class="text-slate-400 hover:text-slate-700"><i data-lucide="x" class="w-5 h-5"></i></button>
       </div>
-      <form onsubmit="handleTransfer(event)" class="space-y-3.5">
-        <div class="grid grid-cols-2 gap-3">
+      <form onsubmit="handleTransfer(event)" class="space-y-3">
+        <div class="grid grid-cols-2 gap-2.5">
           <div>
             <label class="block text-xs font-bold text-slate-600 mb-1">Dari</label>
             <select id="inp-tf-from" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-sm"></select>
@@ -346,42 +305,41 @@
           <label class="block text-xs font-bold text-slate-600 mb-1">Nominal (Rp)</label>
           <input id="inp-tf-amount" required type="number" min="500" placeholder="50000" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm">
         </div>
-        <button type="submit" class="w-full py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm">Transfer</button>
+        <button type="submit" class="w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm">Transfer</button>
       </form>
     </div>
   </div>
 
-  <!-- Modal: Add / Edit Envelope -->
   <div id="modal-envelope" class="modal-backdrop hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
-    <div class="bg-white rounded-3xl max-w-md w-full p-6 space-y-4 shadow-xl">
+    <div class="bg-white rounded-3xl max-w-sm w-full p-5 space-y-4 shadow-xl">
       <div class="flex items-center justify-between">
-        <h3 id="env-modal-title" class="font-extrabold text-lg text-slate-900">Buat Amplop Tabungan</h3>
+        <h3 id="env-modal-title" class="font-extrabold text-base text-slate-900">Buat Amplop Tabungan</h3>
         <button onclick="closeAllModals()" class="text-slate-400 hover:text-slate-700"><i data-lucide="x" class="w-5 h-5"></i></button>
       </div>
-      <form onsubmit="handleSaveEnvelope(event)" class="space-y-3.5">
+      <form onsubmit="handleSaveEnvelope(event)" class="space-y-3">
         <input type="hidden" id="edit-env-id">
         <div>
           <label class="block text-xs font-bold text-slate-600 mb-1">Nama Target</label>
           <input id="inp-env-name" required type="text" placeholder="Contoh: Liburan, Konser, Jepang" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm">
         </div>
-        <div class="grid grid-cols-2 gap-3">
+        <div class="grid grid-cols-2 gap-2.5">
           <div>
             <label class="block text-xs font-bold text-slate-600 mb-1">Target (Rp)</label>
-            <input id="inp-env-target" required type="number" min="1000" placeholder="3000000" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-sm">
+            <input id="inp-env-target" required type="number" min="1000" placeholder="3000000" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm">
           </div>
           <div>
             <label class="block text-xs font-bold text-slate-600 mb-1">Terkumpul (Rp)</label>
-            <input id="inp-env-saved" required type="number" min="0" value="0" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-sm">
+            <input id="inp-env-saved" required type="number" min="0" value="0" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm">
           </div>
         </div>
-        <div class="grid grid-cols-2 gap-3">
+        <div class="grid grid-cols-2 gap-2.5">
           <div>
             <label class="block text-xs font-bold text-slate-600 mb-1">Deadline</label>
-            <input id="inp-env-deadline" required type="date" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-sm">
+            <input id="inp-env-deadline" required type="date" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm">
           </div>
           <div>
             <label class="block text-xs font-bold text-slate-600 mb-1">Tema Amplop</label>
-            <select id="inp-env-theme" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-sm">
+            <select id="inp-env-theme" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm">
               <option value="sage">Sage Green</option>
               <option value="blue">Dusty Blue</option>
               <option value="lavender">Soft Lavender</option>
@@ -389,25 +347,24 @@
             </select>
           </div>
         </div>
-        <button type="submit" class="w-full py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm">Simpan Amplop</button>
+        <button type="submit" class="w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm">Simpan Amplop</button>
       </form>
     </div>
   </div>
 
-  <!-- Modal: Transfer Pocket to Saving -->
   <div id="modal-deposit-env" class="modal-backdrop hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
-    <div class="bg-white rounded-3xl max-w-md w-full p-6 space-y-4 shadow-xl">
+    <div class="bg-white rounded-3xl max-w-sm w-full p-5 space-y-4 shadow-xl">
       <div class="flex items-center justify-between">
         <div>
-          <span class="text-[11px] font-bold uppercase tracking-wider text-indigo-600">Transfer ke Tabungan</span>
-          <h3 class="font-extrabold text-lg text-slate-900">Isi Amplop <span id="dep-env-name" class="text-indigo-600"></span></h3>
+          <span class="text-[10px] font-bold uppercase tracking-wider text-indigo-600">Transfer ke Tabungan</span>
+          <h3 class="font-extrabold text-base text-slate-900">Isi Amplop <span id="dep-env-name" class="text-indigo-600"></span></h3>
         </div>
         <button onclick="closeAllModals()" class="text-slate-400 hover:text-slate-700"><i data-lucide="x" class="w-5 h-5"></i></button>
       </div>
       <p class="text-xs text-slate-500 bg-slate-50 p-3 rounded-xl border border-slate-200/70">
         Transfer dari Pocket ke Saving akan memotong saldo Pocket tanpa dihitung sebagai pengeluaran atau mengurangi limit anggaran.
       </p>
-      <form onsubmit="handleDepositEnvelope(event)" class="space-y-3.5">
+      <form onsubmit="handleDepositEnvelope(event)" class="space-y-3">
         <input type="hidden" id="dep-env-id">
         <div>
           <label class="block text-xs font-bold text-slate-600 mb-1">Ambil Dari Pocket</label>
@@ -417,26 +374,25 @@
           <label class="block text-xs font-bold text-slate-600 mb-1">Nominal Setoran (Rp)</label>
           <input id="dep-env-amount" required type="number" min="500" placeholder="100000" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm">
         </div>
-        <button type="submit" class="w-full py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm">Transfer ke Saving</button>
+        <button type="submit" class="w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm">Transfer ke Saving</button>
       </form>
     </div>
   </div>
 
-  <!-- Modal: Add / Edit Transaction -->
   <div id="modal-tx" class="modal-backdrop hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
-    <div class="bg-white rounded-3xl max-w-md w-full p-6 space-y-4 shadow-xl">
+    <div class="bg-white rounded-3xl max-w-sm w-full p-5 space-y-4 shadow-xl">
       <div class="flex items-center justify-between">
-        <h3 id="tx-modal-title" class="font-extrabold text-lg text-slate-900">Catat Transaksi</h3>
+        <h3 id="tx-modal-title" class="font-extrabold text-base text-slate-900">Catat Transaksi</h3>
         <button onclick="closeAllModals()" class="text-slate-400 hover:text-slate-700"><i data-lucide="x" class="w-5 h-5"></i></button>
       </div>
-      <form onsubmit="handleSaveTx(event)" class="space-y-3.5">
+      <form onsubmit="handleSaveTx(event)" class="space-y-3">
         <input type="hidden" id="edit-tx-id">
         <input type="hidden" id="inp-tx-type" value="expense">
         <div>
           <label class="block text-xs font-bold text-slate-600 mb-1">Keterangan</label>
           <input id="inp-tx-title" required type="text" placeholder="Contoh: Makan Siang, Uang Saku" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm">
         </div>
-        <div class="grid grid-cols-2 gap-3">
+        <div class="grid grid-cols-2 gap-2.5">
           <div>
             <label class="block text-xs font-bold text-slate-600 mb-1">Nominal (Rp)</label>
             <input id="inp-tx-amount" required type="number" min="100" placeholder="20000" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm">
@@ -446,7 +402,7 @@
             <input id="inp-tx-date" required type="date" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm">
           </div>
         </div>
-        <div class="grid grid-cols-2 gap-3">
+        <div class="grid grid-cols-2 gap-2.5">
           <div>
             <label class="block text-xs font-bold text-slate-600 mb-1">Pocket</label>
             <select id="inp-tx-pocket" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-sm"></select>
@@ -456,19 +412,18 @@
             <select id="inp-tx-category" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-sm"></select>
           </div>
         </div>
-        <button type="submit" id="tx-submit-btn" class="w-full py-3 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-sm">Simpan</button>
+        <button type="submit" id="tx-submit-btn" class="w-full py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-sm">Simpan</button>
       </form>
     </div>
   </div>
 
-  <!-- Modal: Add / Edit Budget Category -->
   <div id="modal-category" class="modal-backdrop hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
-    <div class="bg-white rounded-3xl max-w-md w-full p-6 space-y-4 shadow-xl">
+    <div class="bg-white rounded-3xl max-w-sm w-full p-5 space-y-4 shadow-xl">
       <div class="flex items-center justify-between">
-        <h3 id="cat-modal-title" class="font-extrabold text-lg text-slate-900">Tambah Kategori Anggaran</h3>
+        <h3 id="cat-modal-title" class="font-extrabold text-base text-slate-900">Tambah Kategori Anggaran</h3>
         <button onclick="closeAllModals()" class="text-slate-400 hover:text-slate-700"><i data-lucide="x" class="w-5 h-5"></i></button>
       </div>
-      <form onsubmit="handleSaveCategory(event)" class="space-y-3.5">
+      <form onsubmit="handleSaveCategory(event)" class="space-y-3">
         <input type="hidden" id="edit-cat-id">
         <div>
           <label class="block text-xs font-bold text-slate-600 mb-1">Nama Kategori</label>
@@ -479,28 +434,27 @@
           <input id="inp-cat-limit" required type="number" min="1000" placeholder="600000" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm">
         </div>
         <div class="flex gap-2 pt-1">
-          <button type="button" id="btn-delete-cat" onclick="handleDeleteCategory()" class="hidden px-4 py-3 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 font-bold text-xs">Hapus</button>
-          <button type="submit" class="flex-1 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm">Simpan Kategori</button>
+          <button type="button" id="btn-delete-cat" onclick="handleDeleteCategory()" class="hidden px-4 py-2.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 font-bold text-xs">Hapus</button>
+          <button type="submit" class="flex-1 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm">Simpan Kategori</button>
         </div>
       </form>
     </div>
   </div>
 
-  <!-- Modal: Reset & Backup Data -->
   <div id="modal-reset" class="modal-backdrop hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
-    <div class="bg-white rounded-3xl max-w-md w-full p-6 space-y-4 shadow-xl">
+    <div class="bg-white rounded-3xl max-w-sm w-full p-5 space-y-4 shadow-xl">
       <div class="flex items-center justify-between">
-        <h3 class="font-extrabold text-lg text-slate-900">Reset & Cadangkan Data</h3>
+        <h3 class="font-extrabold text-base text-slate-900">Reset & Cadangkan Data</h3>
         <button onclick="closeAllModals()" class="text-slate-400 hover:text-slate-700"><i data-lucide="x" class="w-5 h-5"></i></button>
       </div>
       <div class="space-y-2.5">
         <button onclick="fullResetEmpty()" class="w-full p-3.5 rounded-2xl border border-rose-200 bg-rose-50/70 hover:bg-rose-100/70 text-left transition">
-          <p class="font-extrabold text-sm text-rose-700">Reset Kosong (Mulai dari Rp 0)</p>
-          <p class="text-xs text-rose-600/80 mt-0.5">Hapus semua riwayat & nolkan saldo agar siap dipakai pribadi.</p>
+          <p class="font-extrabold text-xs text-rose-700">Reset Kosong (Mulai dari Rp 0)</p>
+          <p class="text-[11px] text-rose-600/80 mt-0.5">Hapus semua riwayat & nolkan saldo agar siap dipakai pribadi.</p>
         </button>
         <button onclick="resetToDemo()" class="w-full p-3.5 rounded-2xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-left transition">
-          <p class="font-extrabold text-sm text-slate-800">Reset ke Data Contoh</p>
-          <p class="text-xs text-slate-500 mt-0.5">Kembalikan data simulasi awal untuk coba-coba.</p>
+          <p class="font-extrabold text-xs text-slate-800">Reset ke Data Contoh</p>
+          <p class="text-[11px] text-slate-500 mt-0.5">Kembalikan data simulasi awal untuk coba-coba.</p>
         </button>
         <div class="pt-2 border-t border-slate-100 grid grid-cols-2 gap-2">
           <button onclick="exportJsonBackup()" class="py-2.5 px-3 rounded-xl bg-slate-900 text-white text-xs font-bold flex items-center justify-center gap-1.5">
@@ -515,14 +469,13 @@
     </div>
   </div>
 
-  <!-- Toast -->
-  <div id="toast" class="fixed bottom-20 md:bottom-6 right-5 z-50 bg-slate-900 text-white px-4 py-3 rounded-2xl shadow-lg text-xs font-bold hidden items-center gap-2">
+  <div id="toast" class="fixed bottom-20 right-4 z-50 bg-slate-900 text-white px-4 py-3 rounded-2xl shadow-lg text-xs font-bold hidden items-center gap-2">
     <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400"></i>
     <span id="toast-msg">Tersimpan!</span>
   </div>
 
   <script>
-    const STORAGE_KEY = 'mypocket_final_v1';
+    const STORAGE_KEY = 'MyPocket_mobile_v1';
 
     function getDateOffset(days) {
       const d = new Date();
@@ -531,14 +484,14 @@
     }
 
     const DEMO_STATE = {
-      activePage: 'anggaran',
+      activePage: 'pocket',
       activePocketIdx: 0,
       historyFilter: 'all',
       expandedCats: [],
       pockets: [
-        { id: 'p1', name: 'BNI', balance: 800254, color: 'from-indigo-600 to-blue-700' },
-        { id: 'p2', name: 'OVO', balance: 345000, color: 'from-purple-600 to-violet-800' },
-        { id: 'p3', name: 'GoPay', balance: 215500, color: 'from-sky-500 to-cyan-600' }
+        { id: 'p4821', name: 'BNI', balance: 1000254, color: 'from-indigo-600 to-blue-700' },
+        { id: 'p8821', name: 'OVO', balance: 345000, color: 'from-purple-600 to-violet-800' },
+        { id: 'p9912', name: 'GoPay', balance: 215500, color: 'from-sky-500 to-cyan-600' }
       ],
       envelopes: [
         { id: 'e1', name: 'Liburan', saved: 1200000, target: 3000000, deadline: getDateOffset(120), theme: 'blue' },
@@ -553,9 +506,9 @@
         { id: 'c4', name: 'Belanja', limit: 400000 }
       ],
       transactions: [
-        { id: 't1', title: 'Saku Bulanan', type: 'income', amount: 200000, pocketId: 'p1', category: 'Pemasukan', date: getDateOffset(0) },
-        { id: 't2', title: 'Saldo awal', type: 'income', amount: 800254, pocketId: 'p1', category: 'Saldo awal', date: getDateOffset(-1) },
-        { id: 't3', title: 'Saldo awal', type: 'income', amount: 345000, pocketId: 'p2', category: 'Saldo awal', date: getDateOffset(-1) }
+        { id: 't1', title: 'Saku Bulanan', type: 'income', amount: 200000, pocketId: 'p4821', category: 'Pemasukan', date: getDateOffset(0) },
+        { id: 't2', title: 'Makan Siang', type: 'expense', amount: 18000, pocketId: 'p4821', category: 'Makan', date: getDateOffset(0) },
+        { id: 't3', title: 'Kopi Susu', type: 'expense', amount: 22000, pocketId: 'p4821', category: 'Jajan', date: getDateOffset(-1) }
       ]
     };
 
@@ -565,7 +518,7 @@
       historyFilter: 'all',
       expandedCats: [],
       pockets: [
-        { id: 'p1', name: 'Utama', balance: 0, color: 'from-indigo-600 to-blue-700' }
+        { id: 'p0001', name: 'Utama', balance: 0, color: 'from-indigo-600 to-blue-700' }
       ],
       envelopes: [],
       categories: [
@@ -632,10 +585,10 @@
       document.querySelectorAll('.nav-btn').forEach(btn => {
         const active = btn.getAttribute('data-nav') === page;
         if (active) {
-          btn.classList.add('text-indigo-600', 'bg-white', 'md:shadow-xs');
+          btn.classList.add('text-indigo-600', 'bg-indigo-50/70');
           btn.classList.remove('text-slate-400');
         } else {
-          btn.classList.remove('text-indigo-600', 'bg-white', 'md:shadow-xs');
+          btn.classList.remove('text-indigo-600', 'bg-indigo-50/70');
           btn.classList.add('text-slate-400');
         }
       });
@@ -653,19 +606,20 @@
       if (n === 0) return;
       if (state.activePocketIdx >= n) state.activePocketIdx = 0;
 
-      const stepY = 46;
-      const cardHeight = 164;
+      const stepY = 52;
+      const cardHeight = 168;
       wrapper.style.height = (cardHeight + (n - 1) * stepY) + 'px';
 
       for (let pos = n - 1; pos >= 0; pos--) {
         const actualIdx = (state.activePocketIdx + pos) % n;
         const p = state.pockets[actualIdx];
         const topY = pos * stepY;
-        const scale = 1 - pos * 0.025;
+        const scale = 1 - pos * 0.02;
         const zIndex = 30 - pos;
+        const isFront = pos === 0;
 
         const card = document.createElement('div');
-        card.className = `pocket-card absolute inset-x-0 rounded-3xl p-5 text-white bg-gradient-to-br ${p.color} shadow-md border border-white/20 cursor-pointer flex flex-col justify-between`;
+        card.className = `pocket-card absolute inset-x-0 rounded-3xl p-5 text-white bg-gradient-to-br ${p.color} shadow-md border border-white/20 cursor-pointer flex flex-col justify-between overflow-hidden`;
         card.style.height = cardHeight + 'px';
         card.style.top = topY + 'px';
         card.style.transform = `scale(${scale})`;
@@ -678,19 +632,36 @@
           renderPocket();
         };
 
-        card.innerHTML = `
-          <div class="flex items-center justify-between">
-            <div class="flex items-center gap-2">
-              <span class="font-extrabold text-base tracking-wide">${p.name}</span>
-              ${pos === 0 ? '<span class="text-[10px] bg-white/20 px-2 py-0.5 rounded-full font-bold">Aktif</span>' : ''}
+        if (isFront) {
+          card.innerHTML = `
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-2">
+                <span class="font-extrabold text-base tracking-wide">${p.name}</span>
+                <span class="text-[10px] bg-white/20 px-2.5 py-0.5 rounded-full font-bold">Aktif</span>
+              </div>
+              <span class="text-xs font-extrabold text-white/95">${formatRp(p.balance)}</span>
             </div>
-            <span class="text-xs font-extrabold text-white/95">${formatRp(p.balance)}</span>
-          </div>
-          <div>
-            <p class="text-[11px] text-white/75 font-medium">Saldo Tersedia</p>
-            <p class="text-2xl font-extrabold tracking-tight mt-0.5">${formatRp(p.balance)}</p>
-          </div>
-        `;
+            <div class="flex items-end justify-between">
+              <div>
+                <p class="text-[11px] text-white/75 font-medium">Saldo Tersedia</p>
+                <p class="text-2xl font-extrabold tracking-tight mt-0.5">${formatRp(p.balance)}</p>
+              </div>
+              <span class="text-[11px] bg-black/15 px-2.5 py-1 rounded-full font-semibold">•••• ${String(p.id).slice(-4)}</span>
+            </div>
+          `;
+        } else {
+          card.innerHTML = `
+            <div class="opacity-0 pointer-events-none">spacer</div>
+            <div class="flex items-center justify-between pt-1">
+              <div class="leading-tight">
+                <p class="font-extrabold text-sm tracking-wide">${p.name}</p>
+                <p class="text-[11px] text-white/80 font-medium">Saldo Tersedia: ${formatRp(p.balance)}</p>
+              </div>
+              <span class="text-xs font-extrabold">${formatRp(p.balance)}</span>
+            </div>
+          `;
+        }
+
         wrapper.appendChild(card);
       }
 
@@ -710,7 +681,7 @@
       const container = document.getElementById('envelopes-container');
       if (state.envelopes.length === 0) {
         container.innerHTML = `
-          <div class="col-span-full bg-white rounded-3xl p-8 border border-slate-200/70 text-center space-y-2">
+          <div class="bg-white rounded-3xl p-8 border border-slate-200/70 text-center space-y-2">
             <p class="font-bold text-slate-700 text-sm">Belum ada amplop tabungan</p>
             <p class="text-xs text-slate-400">Klik tombol "+ Tambah Amplop" untuk membuat target baru.</p>
           </div>
@@ -725,14 +696,12 @@
 
         return `
           <div class="rounded-3xl border ${theme.body} shadow-xs overflow-hidden flex flex-col justify-between">
-            <!-- Tactile Paper Envelope Visual -->
-            <div class="relative h-28 overflow-hidden">
+            <div class="relative h-24 overflow-hidden">
               <div class="envelope-flap-back absolute inset-0 ${theme.flap}"></div>
               <div class="envelope-pocket-left absolute inset-0 ${theme.left}"></div>
               <div class="envelope-pocket-right absolute inset-0 ${theme.right}"></div>
               <div class="envelope-pocket-bottom absolute inset-0 ${theme.bottom}"></div>
 
-              <!-- Top Badges & Edit/Delete -->
               <div class="relative z-10 p-3.5 flex items-center justify-between">
                 <span class="px-2.5 py-1 rounded-full bg-white/90 text-slate-800 text-[11px] font-extrabold shadow-2xs">
                   ${daysLeft} days left
@@ -748,8 +717,7 @@
               </div>
             </div>
 
-            <!-- Envelope Details -->
-            <div class="p-4 pt-3 bg-white/75 backdrop-blur-xs space-y-3">
+            <div class="p-4 pt-3 bg-white/75 backdrop-blur-xs space-y-2.5">
               <div class="flex items-center justify-between">
                 <h3 class="font-extrabold text-base text-slate-900">${env.name}</h3>
                 <span class="text-xs font-extrabold ${theme.text}">${pct}%</span>
@@ -807,13 +775,13 @@
       const maxSpent = Math.max(50000, ...days.map(d => d.spent));
       const barsEl = document.getElementById('aktivitas-7d-bars');
       barsEl.innerHTML = days.map(d => {
-        const hPct = d.spent > 0 ? Math.max(12, Math.round((d.spent / maxSpent) * 100)) : 4;
+        const hPct = d.spent > 0 ? Math.max(12, Math.round((d.spent / maxSpent) * 100)) : 5;
         const barColor = d.spent > 0 ? 'bg-indigo-600' : 'bg-slate-200';
         return `
-          <div class="flex flex-col items-center gap-2 h-full justify-end">
-            <span class="text-[10px] font-bold text-slate-400">${d.spent > 0 ? (d.spent / 1000) + 'k' : ''}</span>
-            <div class="w-full max-w-[28px] rounded-t-lg ${barColor} transition-all duration-300" style="height: ${hPct}%"></div>
-            <span class="text-[11px] font-semibold text-slate-400">${d.label}</span>
+          <div class="flex flex-col items-center gap-1.5 h-full justify-end">
+            <span class="text-[9px] font-bold text-slate-400">${d.spent > 0 ? Math.round(d.spent / 1000) + 'k' : ''}</span>
+            <div class="w-full max-w-[24px] rounded-t-lg ${barColor} transition-all duration-300" style="height: ${hPct}%"></div>
+            <span class="text-[10px] font-semibold text-slate-400">${d.label}</span>
           </div>
         `;
       }).join('');
@@ -821,8 +789,8 @@
       document.querySelectorAll('.hfilter-btn').forEach(btn => {
         const active = btn.getAttribute('data-hfilter') === state.historyFilter;
         btn.className = active
-          ? 'hfilter-btn px-2.5 py-1 rounded-lg text-[11px] font-bold bg-white text-indigo-600 shadow-2xs transition'
-          : 'hfilter-btn px-2.5 py-1 rounded-lg text-[11px] font-bold text-slate-500 transition';
+          ? 'hfilter-btn px-2 py-1 rounded-lg text-[10px] font-bold bg-white text-indigo-600 shadow-2xs transition'
+          : 'hfilter-btn px-2 py-1 rounded-lg text-[10px] font-bold text-slate-500 transition';
       });
 
       const filtered = state.transactions.filter(t => state.historyFilter === 'all' || t.type === state.historyFilter);
@@ -853,18 +821,18 @@
       }
 
       return `
-        <div class="flex items-center justify-between gap-2.5 p-3.5 rounded-2xl bg-slate-50/90 border border-slate-100">
-          <div class="flex items-center gap-3 min-w-0">
-            <div class="w-10 h-10 rounded-xl ${iconBg} flex items-center justify-center shrink-0">
+        <div class="flex items-center justify-between gap-2 p-3 rounded-2xl bg-slate-50/90 border border-slate-100">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <div class="w-9 h-9 rounded-xl ${iconBg} flex items-center justify-center shrink-0">
               <i data-lucide="${iconName}" class="w-4 h-4"></i>
             </div>
             <div class="min-w-0">
-              <p class="font-bold text-sm text-slate-900 truncate">${tx.title}</p>
-              <p class="text-xs text-slate-400 truncate">${tx.category} • ${tx.date}</p>
+              <p class="font-bold text-xs text-slate-900 truncate">${tx.title}</p>
+              <p class="text-[11px] text-slate-400 truncate">${tx.category} • ${tx.date}</p>
             </div>
           </div>
-          <div class="flex items-center gap-2.5 shrink-0">
-            <span class="font-extrabold text-sm ${amountClass}">${prefix}${formatRp(tx.amount)}</span>
+          <div class="flex items-center gap-2 shrink-0">
+            <span class="font-extrabold text-xs ${amountClass}">${prefix}${formatRp(tx.amount)}</span>
             ${showActions ? `
               <button onclick="openEditTxModal('${tx.id}')" class="text-slate-400 hover:text-indigo-600 transition" title="Edit">
                 <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
@@ -910,10 +878,10 @@
         const isExpanded = state.expandedCats.includes(cat.name);
 
         return `
-          <div class="bg-white rounded-3xl p-5 border ${isOver ? 'border-rose-300' : 'border-slate-200/70'} shadow-xs space-y-3">
+          <div class="bg-white rounded-3xl p-4 border ${isOver ? 'border-rose-300' : 'border-slate-200/70'} shadow-xs space-y-2.5">
             <div class="flex items-center justify-between">
-              <button onclick="toggleCatDetail('${cat.name}')" class="text-left flex items-center gap-2">
-                <h3 class="font-extrabold text-base text-slate-900">${cat.name}</h3>
+              <button onclick="toggleCatDetail('${cat.name}')" class="text-left flex items-center gap-1.5">
+                <h3 class="font-extrabold text-sm text-slate-900">${cat.name}</h3>
                 <span class="text-[11px] font-semibold text-slate-400">(${items.length} item)</span>
               </button>
               <button onclick="openEditCategoryModal('${cat.id}')" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center transition" title="Edit Anggaran">
@@ -931,7 +899,7 @@
             </div>
 
             ${isExpanded ? `
-              <div class="pt-2.5 border-t border-slate-100 space-y-1.5">
+              <div class="pt-2 border-t border-slate-100 space-y-1.5">
                 ${items.length === 0
                   ? `<p class="text-xs text-slate-400 italic">Belum ada pengeluaran di kategori ${cat.name}.</p>`
                   : items.map(it => `
@@ -955,7 +923,7 @@
       renderAnggaran();
       lucide.createIcons();
     }
-
+    
     function openModal(id) {
       document.getElementById(id).classList.remove('hidden');
       lucide.createIcons();
@@ -1011,7 +979,8 @@
         }
         showToast('Pocket diperbarui!');
       } else {
-        state.pockets.push({ id: 'p' + Date.now(), name, balance, color });
+        const randSuffix = String(Math.floor(1000 + Math.random() * 9000));
+        state.pockets.push({ id: 'p' + randSuffix, name, balance, color });
         state.activePocketIdx = state.pockets.length - 1;
         showToast('Pocket ditambahkan!');
       }
@@ -1213,12 +1182,12 @@
       if (type === 'income') {
         titleEl.textContent = 'Catat Pemasukan';
         catGroup.classList.add('hidden');
-        btnEl.className = 'w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm';
+        btnEl.className = 'w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm';
       } else {
         titleEl.textContent = 'Catat Pengeluaran';
         catGroup.classList.remove('hidden');
         document.getElementById('inp-tx-category').innerHTML = state.categories.map(c => `<option value="${c.name}">${c.name}</option>`).join('');
-        btnEl.className = 'w-full py-3 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-sm';
+        btnEl.className = 'w-full py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-sm';
       }
       openModal('modal-tx');
     }
@@ -1243,7 +1212,7 @@
       } else {
         catGroup.classList.add('hidden');
       }
-      document.getElementById('tx-submit-btn').className = 'w-full py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm';
+      document.getElementById('tx-submit-btn').className = 'w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm';
       openModal('modal-tx');
     }
 
@@ -1397,7 +1366,7 @@
       state = JSON.parse(JSON.stringify(DEMO_STATE));
       saveState();
       closeAllModals();
-      switchPage('anggaran');
+      switchPage('pocket');
       showToast('Data demo berhasil dipulihkan!');
     }
 
@@ -1406,7 +1375,7 @@
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `mypocket-backup-${getDateOffset(0)}.json`;
+      a.download = `MyPocket-backup-${getDateOffset(0)}.json`;
       a.click();
       URL.revokeObjectURL(url);
       showToast('File backup JSON diunduh!');
@@ -1435,7 +1404,7 @@
       reader.readAsText(file);
     }
 
-    switchPage(state.activePage || 'anggaran');
+    switchPage(state.activePage || 'pocket');
   </script>
 </body>
 </html>
